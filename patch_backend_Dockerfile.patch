@@ -1,0 +1,7 @@
+*** Begin Patch
+*** Update File: backend/Dockerfile
+@@
+-RUN pip install -r requirements.txt
++RUN python -m pip install --upgrade pip setuptools wheel && \
++    pip install -r requirements.txt
+*** End Patch

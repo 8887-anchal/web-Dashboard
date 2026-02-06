@@ -1,0 +1,31 @@
+{
+  "name": "data-visualization-dashboard",
+  "version": "1.0.0",
+  "description": "Full-stack data visualization dashboard with React, FastAPI, and MongoDB",
+  "main": "backend/main.py",
+  "scripts": {
+  "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+  "dev:backend": "cd backend && python -m uvicorn main:app --reload",
+  "dev:frontend": "cd frontend && npm run dev",
+  "install:backend": "cd backend && pip install -r requirements.txt",
+  "install:frontend": "cd frontend && npm install",
+  "build": "cd frontend && npm run build",
+  "docker:up": "docker-compose up --build",
+  "docker:down": "docker-compose down",
+  "docker:logs": "docker-compose logs -f"
+},
+
+  "keywords": [
+    "dashboard",
+    "visualization",
+    "react",
+    "fastapi",
+    "mongodb",
+    "charts"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

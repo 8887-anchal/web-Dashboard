@@ -1,0 +1,123 @@
+diff --git a/backend/Dockerfile b/backend/Dockerfile
+--- a/backend/Dockerfile
++++ b/backend/Dockerfile
+@@
+-RUN pip install -r requirements.txt
++RUN python -m pip install --upgrade pip setuptools wheel && \
++    pip install -r requirements.txt
++
+diff --git a/frontend/vite.config.js b/frontend/vite.config.js
+--- a/frontend/vite.config.js
++++ b/frontend/vite.config.js
+@@
+-import { defineConfig } from 'vite'
+-import react from '@vitejs/plugin-react'
+-
+-export default defineConfig({
+-  plugins: [react()],
+-})
++import { defineConfig } from 'vite'
++import react from '@vitejs/plugin-react'
++
++export default defineConfig({
++  plugins: [react()],
++  server: {
++    host: true
++  }
++})
++
+diff --git a/backend/routes/sales.py b/backend/routes/sales.py
+--- a/backend/routes/sales.py
++++ b/backend/routes/sales.py
+@@
+-from fastapi import APIRouter
+-from ..models import get_db
+-
+-router = APIRouter()
+-
+-@router.get('/api/sales')
+-async def list_sales():
+-    db = get_db()
+-    docs = await db.sales.find().to_list(100)
+-    return docs
++from fastapi import APIRouter
++from ..models import get_db
++
++router = APIRouter()
++
++def _stringify_id(doc: dict) -> dict:
++    if not doc:
++        return doc
++    if '_id' in doc:
++        doc['_id'] = str(doc['_id'])
++    return doc
++
++@router.get('/api/sales')
++async def list_sales():
++    db = get_db()
++    docs = await db.sales.find().to_list(100)
++    return [_stringify_id(d) for d in docs]
++
+diff --git a/backend/routes/analytics.py b/backend/routes/analytics.py
+--- a/backend/routes/analytics.py
++++ b/backend/routes/analytics.py
+@@
+-from fastapi import APIRouter
+-from ..models import get_db
+-
+-router = APIRouter()
+-
+-@router.get('/api/analytics/dashboard')
+-async def dashboard():
+-    db = get_db()
+-    docs = await db.analytics.find().to_list(100)
+-    return docs
++from fastapi import APIRouter
++from ..models import get_db
++
++router = APIRouter()
++
++def _stringify_id(doc: dict) -> dict:
++    if not doc:
++        return doc
++    if '_id' in doc:
++        doc['_id'] = str(doc['_id'])
++    return doc
++
++@router.get('/api/analytics/dashboard')
++async def dashboard():
++    db = get_db()
++    docs = await db.analytics.find().to_list(100)
++    return [_stringify_id(d) for d in docs]
++
+diff --git a/backend/routes/inventory.py b/backend/routes/inventory.py
+--- a/backend/routes/inventory.py
++++ b/backend/routes/inventory.py
+@@
+-from fastapi import APIRouter
+-from ..models import get_db
+-
+-router = APIRouter()
+-
+-@router.get('/api/inventory/summary')
+-async def summary():
+-    db = get_db()
+-    docs = await db.inventory.find().to_list(100)
+-    return docs
++from fastapi import APIRouter
++from ..models import get_db
++
++router = APIRouter()
++
++def _stringify_id(doc: dict) -> dict:
++    if not doc:
++        return doc
++    if '_id' in doc:
++        doc['_id'] = str(doc['_id'])
++    return doc
++
++@router.get('/api/inventory/summary')
++async def summary():
++    db = get_db()
++    docs = await db.inventory.find().to_list(100)
++    return [_stringify_id(d) for d in docs]

@@ -1,0 +1,31 @@
+*** Begin Patch
+*** Update File: backend/routes/analytics.py
+@@
+-from fastapi import APIRouter
+-from ..models import get_db
+-
+-router = APIRouter()
+-
+-@router.get('/api/analytics/dashboard')
+-async def dashboard():
+-    db = get_db()
+-    docs = await db.analytics.find().to_list(100)
+-    return docs
++from fastapi import APIRouter
++from ..models import get_db
++
++router = APIRouter()
++
++def _stringify_id(doc: dict) -> dict:
++    if not doc:
++        return doc
++    if '_id' in doc:
++        doc['_id'] = str(doc['_id'])
++    return doc
++
++@router.get('/api/analytics/dashboard')
++async def dashboard():
++    db = get_db()
++    docs = await db.analytics.find().to_list(100)
++    return [_stringify_id(d) for d in docs]
+*** End Patch
